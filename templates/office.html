@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Sistem Rekomendasi</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <link href="../static/img/laptop.ico" rel="icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="../static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="../static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="../static/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- navbar -->
+    <div class="container-xxl bg-white p-2">
+        <div class="container-fluid nav-bar bg-transparent">
+            <nav class="navbar navbar-expand-lg bg-white navbar-light py-0 px-3">
+              <div class="icon p-2 m-2">
+                <img class="img-fluid" src="../static/img/laptop.ico" alt="Icon" style="width: 50px; height: 50px; margin-left: 30px;">
+                  <h1 class="m-0 text-primary text-center">SISTEM REKOMENDASI LAPTOP</h1>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                  <div class="navbar-nav ms-auto">
+                    <a href="{{url_for('home')}}" class="nav-item nav-link active">Home</a>
+                    <a href="{{url_for('about')}}" class="nav-item nav-link">About</a>
+                  </div>
+                </div>
+              </div>
+            </nav>
+        </div>
+
+        <div class="container-fluid header bg-white p-0 pb-0">
+          <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+            <div class="col-md-0 p-5 mt-lg-5">
+              <a href="{{url_for('fungsi')}}" type="submit" class="btn btn-primary mt-5 pt-0">Kembali</a>
+              <h1 id="/recommend_office" class="display-5 animated fadeIn mb-2 mt-0 pt-0">Hasil Rekomen<span class="text-primary">dasi Laptop : </span>: </h1>
+              <p class="animated fadeIn mb-0 pb-0">
+              <div class="table-responsive">
+                <table class="table width-auto table-bordered-dark">
+                  <thead class="table-primary table-bordered border-primary">
+                    <tr>
+                      <th>Company</th>
+                      <th>Merk Laptop</th>
+                      <th>Inches</th>
+                      <th>ScreenResolution</th>
+                      <th>Cpu</th>
+                      <th>Ram</th>
+                      <th>Memory</th>
+                      <th>Gpu</th>
+                      <th>Os</th>
+                      <th>Weight</th>
+                      <th>Price_rupiah</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for index, laptop in offices_laptops.iterrows() %}
+                    <tr class="table-active table-bordered border-primary">
+                      <td class="table-dark">{{ laptop['Company'] }}</td>
+                      <td class="table-dark">{{ laptop['Merk Laptop'] }}</td>
+                      <td>{{ laptop['Inches'] }}</td>
+                      <td>{{ laptop['ScreenResolution'] }}</td>
+                      <td>{{ laptop['Cpu'] }}</td>
+                      <td>{{ laptop['Ram'] }}</td>
+                      <td>{{ laptop['Memory'] }}</td>
+                      <td>{{ laptop['Gpu'] }}</td>
+                      <td>{{ laptop['Os'] }}</td>
+                      <td>{{ laptop['Weight'] }}</td>
+                      <td>Rp.{{ laptop['Price_rupiah'] }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        <!-- footer -->
+        <div class="container">
+            <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+            <div class="col-md-4 d-flex align-items-center">
+              <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
+                <svg class="bi" width="30" height="24">
+                  <use xlink:href="#bootstrap"></use>
+                </svg>
+              </a>
+              <span class="mb-3 mb-md-0 text-body-secondary">© 2024</span>
+            </div>
+            </footer>
+          </div>
+
+      <!-- JavaScript Libraries -->
+      <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="../static/lib/wow/wow.min.js"></script>
+      <script src="../static/lib/easing/easing.min.js"></script>
+      <script src="../static/lib/waypoints/waypoints.min.js"></script>
+      <script src="../static/lib/owlcarousel/owl.carousel.min.js"></script>
+
+      <!-- Template Javascript -->
+      <script src="../static/js/main.js"></script>
+
+</body>
+</html>

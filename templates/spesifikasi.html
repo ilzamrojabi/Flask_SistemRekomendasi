@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Real Estate HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link
+      href="{{ url_for('static', filename='img/laptop.ico') }}"
+      rel="icon"
+    />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link
+      href="{{ url_for('static', filename='lib/animate/animate.min.css') }}"
+      rel="stylesheet"
+    />
+    <link
+      href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css') }}"
+      rel="stylesheet"
+    />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link
+      href="{{ url_for('static', filename='css/bootstrap.min.css') }}"
+      rel="stylesheet"
+    />
+
+    <!-- Template Stylesheet -->
+    <link
+      href="{{ url_for('static', filename='css/style.css') }}"
+      rel="stylesheet"
+      />
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-2">
+        <div class="container-fluid nav-bar bg-transparent">
+            <nav class="navbar navbar-expand-lg bg-white navbar-light py-0 px-3">
+              <div class="icon p-2 m-2">
+                <img class="img-fluid" src="../static/img/laptop.ico" alt="Icon" style="width: 50px; height: 50px; margin-left: 30px;">
+                  <h1 class="m-0 text-primary text-center">SISTEM REKOMENDASI LAPTOP</h1>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                  <div class="navbar-nav ms-auto">
+                    <a href="{{url_for('home')}}" class="nav-item nav-link active">Home</a>
+                    <a href="{{url_for('about')}}" class="nav-item nav-link">About</a>
+                  </div>
+                </div>
+              </div>
+            </nav>
+        </div>
+        <!-- Navbar End -->
+
+
+        <!-- Header Start -->
+        <div class="container-fluid header bg-white p-0 pb-0">
+            <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
+                <div class="col-md-12 p-5 mt-lg-5">
+                  <a href="{{url_for('home')}}" type="submit" class="btn btn-primary mt-5 mb-4">Kembali</a>
+                    <h1 class="display-5 animated fadeIn mb-2 mt-2 pt-2">Spesi<span class="text-primary">fikasi</span></h1>
+                    <p class="animated fadeIn mb-0 pb-0">Pilih spesifikasi laptop yang anda inginkan</p>
+                </div>
+            </div>
+
+        <div class="bd-example m-5 border-5 mt-0">
+        <form action="{{url_for('recommend')}}", method="POST" >
+          <select id="cpu" name="cpu" class="form-select form-select-lg mb-3" aria-label="Large select example">
+            <option for="cpu">Processor</option>
+            <option value="Intel core i3">Intel core i3</option>
+            <option value="Intel core i5">Intel core i5</option>
+            <option value="Intel core i7">Intel core i7</option>
+            <option value="AMD Processor">AMD Processor</option>
+          </select>
+          <select id="ram" name="ram" class="form-select form-select-lg mb-3" aria-label="Large select example">
+            <option for="ram">Ram</option>
+            <option value="8GB">8GB</option>
+            <option value="16GB">16GB</option>
+            <option value="12GB">12GB</option>
+            <option value="32GB">32GB</option>
+          </select>
+          <select id="memory" name="memory" class="form-select form-select-lg mb-3" aria-label="Large select example">
+            <option for="memory">Memory</option>
+            <option value="128GB SSD">128GB SSD</option>
+            <option value="256GB SSD">256GB SSD</option>
+            <option value="512GB SSD">512GB SSD</option>
+            <option value="500GB HDD">500GB HDD</option>
+            <option value="1TB HDD">1TB HDD</option>
+            <option value="256GB SSD +  1TB HDD">128GB SSD +  1TB HDD</option>
+            <option value="256GB SSD +  1TB HDD">256GB SSD +  1TB HDD</option>
+            <option value="512GB SSD +  1TB HDD">512GB SSD +  1TB HDD</option>
+          </select>
+          <select id="os" name="os" class="form-select form-select-lg mb-3" aria-label="Large select example">
+            <option for="os">OS</option>
+            <option value="Mac">Mac</option>
+            <option value="Windows">Windows</option>
+          </select>
+
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <!-- <a href="resultt.html" type="submit" class="btn btn-primary">Submit</a> -->
+        </form>
+        </div>
+
+        <div class="container">
+          <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+          <div class="col-md-4 d-flex align-items-center">
+            <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
+              <svg class="bi" width="30" height="24">
+                <use xlink:href="#bootstrap"></use>
+              </svg>
+            </a>
+            <span class="mb-3 mb-md-0 text-body-secondary">© 2024</span>
+          </div>
+          </footer>
+        </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/lib/wow/wow.min.js"></script>
+    <script src="../static/lib/easing/easing.min.js"></script>
+    <script src="../static/lib/waypoints/waypoints.min.js"></script>
+    <script src="../static/lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="../static/js/main.js"></script>
+</body>
+
+</html>
